@@ -1,12 +1,192 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko" class="z-not-ready">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>내 GitHub Pages</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="AWS Cloud Engineer · DevOps를 향해 배우고 만들며 성장하는 주니어 엔지니어의 포트폴리오입니다.">
+  <meta name="color-scheme" content="light">
+  <title>Cloud Native · 주니어 클라우드 엔지니어</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.15/dist/css/kit.min.css">
+  <style>
+    @font-face{font-family:Pretendard;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+    @font-face{font-family:Pretendard;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+    @font-face{font-family:Pretendard;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+    @font-face{font-family:Paperlogy;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+    @font-face{font-family:Paperlogy;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+    :root{--ink:#17212b;--muted:#536171;--line:#dfe4e9;--paper:#f7f8fa;--surface:#fff;--blue:#176b87;--blue-soft:#e8f3f6;--orange:#c46b36;--orange-soft:#fff1e8;--z-primary:var(--blue);--z-primary-f:#fff;--z-focus:#c46b36;--z-global-font-size:1rem;--z-global-line-height:1.65;--z-global-radius:16px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:5px}
+    .skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;padding:10px 14px;border:2px solid var(--blue);border-radius:8px}
+    .skip:focus{top:12px}
+    .wrap{width:min(1080px,calc(100% - 48px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(247,248,250,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:Paperlogy,Pretendard,sans-serif;font-weight:700;letter-spacing:-.04em;font-size:1.08rem}
+    .brand span{color:var(--blue)}
+    .navlinks{display:flex;align-items:center;gap:26px;color:#43505d;font-size:.92rem}
+    .navlinks a:hover{color:var(--blue)}
+    .hero{padding:92px 0 78px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:52px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px var(--orange-soft)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:Paperlogy,Pretendard,sans-serif;font-size:clamp(2.55rem,6vw,4.65rem);line-height:1.13;letter-spacing:-.065em;margin:20px 0 22px;font-weight:700}
+    h1 .accent{color:var(--blue)}
+    .lead{max-width:620px;color:#43505d;font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.85;margin-bottom:28px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 19px;border-radius:10px;font-weight:700;border:1px solid var(--blue);background:var(--blue);color:white;transition:transform .18s,background .18s}
+    .btn:hover{background:#10566d;transform:translateY(-2px)}
+    .btn.secondary{background:transparent;color:var(--ink);border-color:#bfc8d1}
+    .btn.secondary:hover{background:#fff}
+    .terminal{background:#17232d;color:#e8eef2;border-radius:18px;padding:23px;box-shadow:0 18px 50px rgba(20,35,45,.13);overflow:hidden}
+    .terminal-head{display:flex;align-items:center;gap:7px;padding-bottom:20px;border-bottom:1px solid #34434e;margin-bottom:20px}
+    .traffic{width:9px;height:9px;border-radius:50%;background:#8c9aa4}
+    .terminal-label{margin-left:auto;color:#aebbc4;font-size:.72rem;letter-spacing:.08em}
+    .code{font: .88rem/2.05 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+    .code .key{color:#8fc7d5}.code .value{color:#f1b58d}.code .comment{color:#9aabb5}
+    .terminal-foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:15px;border-top:1px solid #34434e;color:#b9c6ce;font-size:.75rem}
+    section{padding:76px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+    .kicker{color:var(--orange);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+    h2{font-family:Paperlogy,Pretendard,sans-serif;font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.25;letter-spacing:-.05em;margin-bottom:8px}
+    .section-desc{color:var(--muted);margin:0;max-width:580px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+    .panel h3{font-size:1.08rem;margin-bottom:10px}
+    .panel p{color:var(--muted);margin-bottom:0}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .principle{padding:20px;border-radius:14px;background:var(--blue-soft);min-height:138px}
+    .principle:nth-child(2){background:#eef0f2}
+    .principle:nth-child(3){background:var(--orange-soft)}
+    .principle strong{display:block;font-family:Paperlogy,sans-serif;font-size:1.05rem;margin-bottom:7px}
+    .principle span{font-size:.9rem;color:#45515c}
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .skill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:21px}
+    .skill .num{font:700 .75rem ui-monospace,monospace;color:var(--orange);letter-spacing:.08em}
+    .skill h3{font-size:1rem;margin:10px 0 8px}
+    .skill p{font-size:.9rem;color:var(--muted);margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+    .tag{display:inline-block;border:1px solid #dce3e8;border-radius:6px;padding:3px 8px;color:#43505d;font-size:.76rem;background:#fafbfc}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;display:flex;flex-direction:column;min-height:250px}
+    .project-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .project-type{font-size:.75rem;font-weight:800;color:var(--blue);letter-spacing:.1em;text-transform:uppercase}
+    .project-mark{width:38px;height:38px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);border-radius:10px;font-weight:800}
+    .project h3{font-size:1.2rem;margin-bottom:8px}
+    .project p{color:var(--muted);font-size:.93rem;margin-bottom:18px}
+    .project .tags{margin-top:auto}
+    .roadmap{border-left:2px solid #d7e0e5;margin-left:9px;padding-left:25px;display:grid;gap:23px}
+    .milestone{position:relative}
+    .milestone:before{content:"";position:absolute;left:-33px;top:8px;width:13px;height:13px;border:3px solid var(--blue);background:var(--paper);border-radius:50%}
+    .milestone strong{display:block;font-size:1rem;margin-bottom:3px}
+    .milestone p{color:var(--muted);margin:0;font-size:.92rem}
+    .contact{background:#17232d;color:#f4f7f8;border-radius:20px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .contact h2{margin-bottom:8px}
+    .contact p{color:#c0cbd2;margin:0}
+    .contact .btn{background:var(--orange);border-color:var(--orange);white-space:nowrap}
+    footer{padding:28px 0 40px;color:#697681;font-size:.82rem;display:flex;justify-content:space-between;gap:16px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:34px;padding:68px 0 60px}.terminal{max-width:560px}.skills{grid-template-columns:repeat(2,1fr)}.navlinks{gap:14px}.principles{grid-template-columns:1fr 1fr 1fr}}
+    @media(max-width:560px){.wrap{width:min(100% - 36px,1080px)}.nav{height:62px}.navlinks{gap:12px;font-size:.8rem}.navlinks a:nth-child(2){display:none}.hero{padding:55px 0 48px}h1{font-size:clamp(2.4rem,12vw,3.5rem)}section{padding:56px 0}.section-head{display:block}.section-desc{margin-top:10px}.about-grid,.projects{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.principle{min-height:0}.skills{gap:10px}.skill{padding:16px}.contact{padding:27px;display:block}.contact .btn{margin-top:22px}footer{display:block}footer span{display:block;margin-top:5px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
 </head>
 <body>
-    <h1>Hello</h1>
-    <h2>GitHub Pages!</h2>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="#" aria-label="홈으로 이동">CLOUD<span>.</span>LOG</a>
+      <div class="navlinks">
+        <a href="#about">소개</a><a href="#skills">기술 스택</a><a href="#projects">프로젝트</a><a href="#contact">연락</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Aspiring Cloud &amp; DevOps Engineer</div>
+        <h1>배우고, 자동화하고,<br><span class="accent">안정적으로 운영합니다.</span></h1>
+        <p class="lead">AWS 클라우드 엔지니어와 DevOps 엔지니어를 목표로 성장하고 있습니다. 작은 실습도 문서화하고, 반복 가능한 인프라와 더 나은 배포 흐름을 직접 만들어 봅니다.</p>
+        <div class="actions">
+          <a class="btn" href="#projects">프로젝트 살펴보기 <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="https://github.com/GihoKWON1" target="_blank" rel="noopener noreferrer">GitHub 방문</a>
+        </div>
+      </div>
+      <aside class="terminal" aria-label="엔지니어링 관심 분야를 보여주는 코드 예시">
+        <div class="terminal-head"><span class="traffic"></span><span class="traffic"></span><span class="traffic"></span><span class="terminal-label">engineer.profile.yaml</span></div>
+        <div class="code"><span class="comment"># 현재의 관심과 학습 방향</span>
+<span class="key">role</span>: <span class="value">cloud-engineer</span>
+<span class="key">focus</span>:
+  - <span class="value">AWS infrastructure</span>
+  - <span class="value">DevOps &amp; automation</span>
+  - <span class="value">containers / Kubernetes</span>
+<span class="key">principles</span>:
+  - <span class="value">learn by building</span>
+  - <span class="value">document everything</span>
+  - <span class="value">improve continuously</span></div>
+        <div class="terminal-foot"><span>STATUS: LEARNING</span><span>VERSION: 0.1.0</span></div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">01 / About</div><h2>기술을 익히는 방식</h2></div><p class="section-desc">아는 것보다 직접 구성하고, 실패 원인을 찾고, 다시 재현할 수 있는 상태를 만드는 데 집중합니다.</p></div>
+        <div class="about-grid">
+          <article class="panel"><h3>클라우드 인프라의 기본기</h3><p>네트워크, 컴퓨팅, 스토리지, 데이터베이스가 어떻게 연결되는지 이해하고 AWS 환경에서 서비스의 흐름을 설계하는 연습을 합니다.</p></article>
+          <article class="panel"><h3>운영 관점의 자동화</h3><p>배포와 운영의 반복 작업을 줄이고, 변경 사항을 추적할 수 있도록 스크립트와 코드 중심의 작업 방식을 익히고 있습니다.</p></article>
+        </div>
+        <div class="principles">
+          <div class="principle"><strong>Build</strong><span>문서로만 읽지 않고 작은 환경이라도 직접 구성합니다.</span></div>
+          <div class="principle"><strong>Measure</strong><span>정상 동작뿐 아니라 병목과 장애 지점도 확인합니다.</span></div>
+          <div class="principle"><strong>Improve</strong><span>기록을 남기고 다음 실습에서 더 나은 구조로 개선합니다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">02 / Skills</div><h2 id="skills-title">기술 스택 &amp; 학습 영역</h2></div><p class="section-desc">현재 학습하고 실습하는 영역입니다. 숙련도를 과장하지 않고 프로젝트와 함께 업데이트합니다.</p></div>
+        <div class="skills">
+          <article class="skill"><span class="num">01 — CLOUD</span><h3>AWS</h3><p>클라우드 기본 서비스와 가용성·보안·비용을 고려한 아키텍처 기초.</p><div class="tags"><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">IAM</span><span class="tag">RDS</span><span class="tag">ALB</span></div></article>
+          <article class="skill"><span class="num">02 — DEVOPS</span><h3>CI / CD</h3><p>코드 변경부터 빌드, 테스트, 배포까지 이어지는 자동화 흐름.</p><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Actions</span><span class="tag">Linux</span></div></article>
+          <article class="skill"><span class="num">03 — CONTAINER</span><h3>Container</h3><p>애플리케이션 실행 환경을 표준화하고 오케스트레이션을 학습.</p><div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">EKS</span></div></article>
+          <article class="skill"><span class="num">04 — CODE</span><h3>Programming</h3><p>인프라를 다루고 반복 작업을 자동화하기 위한 개발 기초.</p><div class="tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">HTML</span><span class="tag">YAML</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">03 / Projects</div><h2>만들면서 배우는 프로젝트</h2></div><p class="section-desc">학습 과정과 설계 의도를 함께 기록합니다. 프로젝트가 추가되면 이 영역에서 결과물과 저장소를 연결합니다.</p></div>
+        <div class="projects">
+          <article class="project"><div class="project-top"><span class="project-type">Architecture / AWS</span><span class="project-mark" aria-hidden="true">01</span></div><h3>AWS 웹 서비스 참조 아키텍처</h3><p>Route 53, CloudFront, ALB, EC2, RDS를 연결한 웹 서비스 구조를 설계하고 단일 장애점과 가용영역 확장 시의 차이를 정리합니다.</p><div class="tags"><span class="tag">AWS</span><span class="tag">VPC</span><span class="tag">Multi-AZ</span><span class="tag">Architecture</span></div></article>
+          <article class="project"><div class="project-top"><span class="project-type">Portfolio / Web</span><span class="project-mark" aria-hidden="true">02</span></div><h3>반응형 엔지니어 포트폴리오</h3><p>시맨틱 HTML과 CSS, 접근성 기준을 바탕으로 모바일부터 데스크톱까지 읽기 쉬운 소개 페이지를 구성합니다.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span><span class="tag">Accessibility</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">04 / Roadmap</div><h2>다음 학습 목표</h2></div></div>
+        <div class="roadmap">
+          <div class="milestone"><strong>기초 다지기</strong><p>Linux, 네트워크, Git, AWS 핵심 서비스의 동작 원리와 보안 기초를 탄탄히 익힙니다.</p></div>
+          <div class="milestone"><strong>배포 자동화</strong><p>Docker 이미지 빌드와 GitHub Actions 기반 CI/CD 파이프라인을 직접 구성합니다.</p></div>
+          <div class="milestone"><strong>운영 가능한 인프라</strong><p>Terraform 등 IaC와 Kubernetes, 모니터링·로그 기반 운영을 프로젝트에 적용합니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact"><div><div class="kicker">05 / Contact</div><h2>함께 배우고 성장하겠습니다.</h2><p>실습 기록과 새 프로젝트는 GitHub에 꾸준히 업데이트합니다.</p></div><a class="btn" href="https://github.com/GihoKWON1" target="_blank" rel="noopener noreferrer">GitHub 프로필 보기 ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year">2026</span> CLOUD.LOG</span><span>Built with semantic HTML · CSS · 0build</span></footer>
+  <script>document.documentElement.classList.remove('z-not-ready');document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>
