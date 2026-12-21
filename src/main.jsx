@@ -1,4 +1,4 @@
-import { createSignal, For, Show, createEffect, onCleanup } from "solid-js";
+import { createSignal, For, Show, createEffect } from "solid-js";
 import { render } from "@solidjs/web";
 import { Activity, ArrowDown, ArrowRight, ArrowUpRight, Boxes, Cloud, Code2, Command, Database, Globe2, Layers3, Menu, Network, Orbit, Rocket, Server, Sparkles, Workflow, X, Zap, Gauge, MousePointer2 } from "@lucide/solid";
 import * as THREE from "three";
@@ -19,7 +19,7 @@ const navItems=[["ABOUT","about"],["STACK","stack"],["WORK","work"],["JOURNEY","
 
 function ThreeScene(){
  let host;
- createEffect(()=>{
+ createEffect(()=>undefined,()=>{
   if(!host)return;
   let renderer;
   try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});}
@@ -45,19 +45,19 @@ function ThreeScene(){
   const resize=()=>{if(!host.clientWidth)return;camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);};
   window.addEventListener("pointermove",pointer,{passive:true});window.addEventListener("resize",resize);
   const animate=()=>{raf=requestAnimationFrame(animate);frame+=.003;if(!reduced){core.rotation.y+=.0019;core.rotation.x+=.0008;core.rotation.y+=(mx-core.rotation.y)*.002;core.rotation.x+=(my-core.rotation.x)*.002;ringA.rotation.z+=.0015;ringB.rotation.x-=.001;stars.rotation.y=frame*.08;mesh.rotation.y=-frame*.1;}renderer.render(scene,camera);};animate();
-  onCleanup(()=>{cancelAnimationFrame(raf);window.removeEventListener("pointermove",pointer);window.removeEventListener("resize",resize);geometry.dispose();material.dispose();shell.geometry.dispose();shell.material.dispose();ringA.geometry.dispose();ringMat.dispose();ringB.geometry.dispose();ringB.material.dispose();starGeo.dispose();stars.material.dispose();renderer.dispose();renderer.domElement.remove();});
+  return ()=>{cancelAnimationFrame(raf);window.removeEventListener("pointermove",pointer);window.removeEventListener("resize",resize);geometry.dispose();material.dispose();shell.geometry.dispose();shell.material.dispose();ringA.geometry.dispose();ringMat.dispose();ringB.geometry.dispose();ringB.material.dispose();starGeo.dispose();stars.material.dispose();renderer.dispose();renderer.domElement.remove();};
  });
  return <div class="three-host" ref={host} aria-label="회전하는 3D 클라우드 네트워크 그래픽"/>;
 }
 function IconBadge(p){return <span class="icon-badge"><p.icon size={18} strokeWidth={1.7}/></span>;}
 function Header(){
  const [open,setOpen]=createSignal(false),[scrolled,setScrolled]=createSignal(false);
- createEffect(()=>{const fn=()=>setScrolled(window.scrollY>24);window.addEventListener("scroll",fn,{passive:true});fn();onCleanup(()=>window.removeEventListener("scroll",fn));});
+ createEffect(()=>undefined,()=>{const fn=()=>setScrolled(window.scrollY>24);window.addEventListener("scroll",fn,{passive:true});fn();return ()=>window.removeEventListener("scroll",fn);});
  return <header class={{"site-header":true,"is-scrolled":scrolled()}}><nav class="nav shell"><a class="brand" href="#top"><span class="brand-mark"><Orbit size={19}/></span><span>GIHO<span class="brand-accent">.KWON</span></span></a><div class={{"nav-links":true,open:open()}}><For each={navItems}>{n=><a href={"#"+n[1]} onClick={()=>setOpen(false)}>{n[0]}</a>}</For><a class="nav-cta" href="https://github.com/GihoKWON1" target="_blank" rel="noreferrer"><Code2 size={15}/> GITHUB <ArrowUpRight size={14}/></a></div><button class="menu-toggle" aria-label="메뉴 열기" onClick={()=>setOpen(!open())}>{open()?<X/>:<Menu/>}</button></nav></header>;
 }
 function Hero(){
  const [typed,setTyped]=createSignal("");const words=["CLOUD ENGINEER","DEVOPS BUILDER","INFRASTRUCTURE EXPLORER"];
- createEffect(()=>{let timer,char=0,deleting=false,index=0;const tick=()=>{const word=words[index];char+=deleting?-1:1;setTyped(word.slice(0,char));let delay=deleting?42:82;if(!deleting&&char===word.length){deleting=true;delay=1500;}else if(deleting&&char===0){deleting=false;index=(index+1)%words.length;delay=350;}timer=window.setTimeout(tick,delay);};timer=window.setTimeout(tick,450);onCleanup(()=>clearTimeout(timer));});
+ createEffect(()=>undefined,()=>{let timer,char=0,deleting=false,index=0;const tick=()=>{const word=words[index];char+=deleting?-1:1;setTyped(word.slice(0,char));let delay=deleting?42:82;if(!deleting&&char===word.length){deleting=true;delay=1500;}else if(deleting&&char===0){deleting=false;index=(index+1)%words.length;delay=350;}timer=window.setTimeout(tick,delay);};timer=window.setTimeout(tick,450);return ()=>clearTimeout(timer);});
  return <section class="hero" id="top"><div class="hero-grid-bg"></div><div class="hero-glow"></div><div class="hero-content shell"><div class="hero-copy"><div class="availability"><span class="pulse-dot"></span> OPEN TO LEARN · BUILD · COLLABORATE</div><p class="hero-kicker"><span>HELLO, WORLD.</span> I'M GIHO KWON</p><h1>BUILDING<br/><span class="gradient-text">CLOUD</span> THAT<br/><span class="outline-text">SCALES.</span></h1><div class="typed-line"><span>/</span> {typed()}<i>_</i></div><p class="hero-description">클라우드 인프라를 설계하고, 반복 가능한 자동화를 만들며,<br class="desktop-break"/> 더 안정적인 서비스를 운영하는 엔지니어를 향해 나아갑니다.</p><div class="hero-actions"><a class="btn btn-primary" href="#work">EXPLORE MY WORK <ArrowUpRight size={17}/></a><a class="btn btn-outline" href="https://github.com/GihoKWON1" target="_blank" rel="noreferrer"><Code2 size={17}/> GITHUB PROFILE</a></div><div class="hero-footnote"><span><MousePointer2 size={13}/> SCROLL TO EXPLORE</span><span>INCHEON, SOUTH KOREA <Globe2 size={13}/></span></div></div><div class="hero-visual"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><ThreeScene/><div class="floating-card card-top"><span class="live-indicator"></span><div><b>INFRA STATUS</b><small>ALL SYSTEMS THINKING</small></div><Activity size={17}/></div><div class="floating-card card-bottom"><span class="mini-icon"><Cloud size={17}/></span><div><b>Cloud native mindset</b><small>DESIGN · AUTOMATE · IMPROVE</small></div></div><div class="visual-coordinates">37°27' N<br/>126°42' E</div><div class="visual-label">FIG. 001 — DIGITAL ECOSYSTEM</div></div></div><div class="hero-bottom-line shell"><span>01 / 05</span><div><span></span></div><span>SCROLL DOWN <ArrowDown size={13}/></span></div></section>;
 }
 function SectionTitle(p){return <div class="section-title reveal"><div><span class="eyebrow"><span class="eyebrow-line"></span>{p.kicker}</span><h2>{p.title}<span class="title-period">.</span></h2></div><p>{p.description}</p></div>;}
@@ -87,13 +87,13 @@ function Footer(){return <footer class="footer"><div class="shell footer-inner">
 function App(){
  const [progress,setProgress]=createSignal(0),[palette,setPalette]=createSignal(false);
  const commands=[["ABOUT","소개 섹션으로 이동","#about"],["STACK","기술 스택 보기","#stack"],["WORK","프로젝트 보기","#work"],["JOURNEY","학습 로드맵","#journey"],["GITHUB","GitHub 프로필 열기","https://github.com/GihoKWON1"]];
- createEffect(()=>{
+ createEffect(()=>undefined,()=>{
   const scroll=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?window.scrollY/max*100:0);};
   window.addEventListener("scroll",scroll,{passive:true});scroll();
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");observer.unobserve(e.target);}}),{threshold:.12});
   document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
   const key=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setPalette(v=>!v);}if(e.key==="Escape")setPalette(false);};
-  window.addEventListener("keydown",key);onCleanup(()=>{window.removeEventListener("scroll",scroll);window.removeEventListener("keydown",key);observer.disconnect();});
+  window.addEventListener("keydown",key);return ()=>{window.removeEventListener("scroll",scroll);window.removeEventListener("keydown",key);observer.disconnect();};
  });
  return <><div class="scroll-progress"><span style={{width:progress()+"%"}}/></div><a class="skip-link" href="#main">본문 바로가기</a><Header/><main id="main"><Hero/><About/><Stack/><Work/><Journey/><Contact/></main><Footer/><button class="command-trigger" onClick={()=>setPalette(true)} aria-label="빠른 이동"><Command size={17}/><span>QUICK NAV</span><kbd>⌘ K</kbd></button><Show when={palette()}><div class="palette-backdrop" onClick={()=>setPalette(false)}><div class="command-palette" onClick={e=>e.stopPropagation()}><div class="palette-head"><Command size={17}/><span>WHERE TO NEXT?</span><button onClick={()=>setPalette(false)}><X size={17}/></button></div><For each={commands}>{c=><a href={c[2]} onClick={()=>setPalette(false)}><span>{c[0]}</span><small>{c[1]}</small><ArrowUpRight size={15}/></a>}</For><div class="palette-foot">ESC TO CLOSE <span>GIHO.KWON / PORTFOLIO</span></div></div></div></Show></>;
 }
