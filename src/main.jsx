@@ -1,4 +1,4 @@
-import { createSignal, For, Show } from "solid-js";
+import { createSignal, For } from "solid-js";
 import { render } from "@solidjs/web";
 import "./style.css";
 
@@ -42,7 +42,7 @@ function Header() {
         <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded={menuOpen()} onClick={() => setMenuOpen(!menuOpen())}>
           <span></span><span></span>
         </button>
-        <div classList={{ "nav-links": true, open: menuOpen() }}>
+        <div class={{ "nav-links": true, open: menuOpen() }}>
           <For each={links}>{([label, href]) => <a href={href} onClick={() => setMenuOpen(false)}>{label}</a>}</For>
           <a class="nav-github" href="https://github.com/GihoKWON1" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
         </div>
@@ -115,7 +115,7 @@ function Skills() {
       <div class="shell">
         <SectionHeading index="02" label="SKILLS" title="기술 스택 & 학습 영역" description="현재 학습하고 실습하는 영역입니다. 숙련도를 과장하지 않고 프로젝트와 함께 업데이트합니다." />
         <div class="filter-row" aria-label="기술 분야 필터">
-          <For each={filters}>{(item) => <button type="button" classList={{ filter: true, active: filter() === item }} aria-pressed={filter() === item} onClick={() => setFilter(item)}>{item}</button>}</For>
+          <For each={filters}>{(item) => <button type="button" class={{ filter: true, active: filter() === item }} aria-pressed={filter() === item} onClick={() => setFilter(item)}>{item}</button>}</For>
         </div>
         <div class="skill-grid">
           <For each={visibleSkills()}>{(skill) =>
